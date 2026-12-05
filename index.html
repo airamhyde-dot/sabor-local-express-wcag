@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor Local Express - Pedidos Accesibles WCAG 2.2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace para saltar navegación (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner" class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo-icon" aria-hidden="true">🍲</span>
+        <span class="brand-name">Sabor Local Express</span>
+      </div>
+
+      <!-- Navegación principal accesible por teclado -->
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn active" data-view="vista-inicio" aria-current="page">Inicio</button></li>
+          <li><button type="button" class="nav-btn" data-view="vista-catalogo">Catálogo de Platos</button></li>
+          <li><button type="button" class="nav-btn" data-view="vista-pedido">Realizar Pedido</button></li>
+        </ul>
+      </nav>
+
+      <!-- Selector de Modo Claro / Oscuro con alto contraste (WCAG 1.4.3 / 1.4.6) -->
+      <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+        🌙 Modo Oscuro
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <!-- Región viva para anunciar cambios de vista a lectores de pantalla (WCAG 4.1.3) -->
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- VISTA 1: INICIO -->
+    <section id="vista-inicio" class="view active-view" aria-labelledby="h1-inicio">
+      <div class="hero">
+        <h1 id="h1-inicio">Gastronomía local artesanal directo a tu mesa</h1>
+        <p class="lead">
+          Plataforma diseñada bajo estándares internacionales de accesibilidad web <strong>WCAG 2.2 nivel AA</strong>, garantizando una experiencia inclusiva para todas las personas.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-goto="vista-catalogo">Explorar el menú</button>
+          <button type="button" class="btn btn-secondary" data-goto="vista-pedido">Hacer un pedido ahora</button>
+        </div>
+      </div>
+
+      <section aria-labelledby="h2-pilares" class="pillars-section">
+        <h2 id="h2-pilares">Nuestros pilares de accesibilidad</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Contraste Certificado</h3>
+            <p>Relación de contraste superior a 7:1 en modo claro y modo oscuro para lectura sin fatiga visual.</p>
+          </article>
+          <article class="card">
+            <h3>Navegación por Teclado</h3>
+            <p>Indicadores de foco visibles de alto grosor y áreas táctiles/clicables mínimas de 44x44 píxeles.</p>
+          </article>
+          <article class="card">
+            <h3>Formularios Inteligentes</h3>
+            <p>Validación en tiempo real con mensajes descriptivos asociados mediante atributos ARIA.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- VISTA 2: CATÁLOGO DE PRODUCTOS -->
+    <section id="vista-catalogo" class="view" hidden aria-labelledby="h1-catalogo">
+      <h1 id="h1-catalogo">Catálogo de Platos Tradicionales</h1>
+      <p>Selecciona tu plato favorito utilizando el ratón o la tecla <kbd>Tab</kbd> y <kbd>Enter</kbd>.</p>
+
+      <div class="grid-3">
+        <article class="card product-card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" 
+               alt="Pizza artesanal recién horneada con albahaca fresca, queso mozzarella fundido y salsa de tomate natural">
+          <div class="card-body">
+            <h2>Pizza Artesanal Napolitana</h2>
+            <p class="price">$12.50</p>
+            <p>Masa madre fermentada 48 horas con ingredientes orgánicos locales.</p>
+            <button type="button" class="btn btn-primary select-dish" data-dish="Pizza Artesanal Napolitana ($12.50)">
+              Seleccionar Pizza
+            </button>
+          </div>
+        </article>
+
+        <article class="card product-card">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" 
+               alt="Brochetas de carne asada a la parrilla acompañadas de vegetales frescos y hierbas aromáticas">
+          <div class="card-body">
+            <h2>Parrillada Criolla Mixta</h2>
+            <p class="price">$15.00</p>
+            <p>Cortes seleccionados marinados con especias tradicionales y guarnición.</p>
+            <button type="button" class="btn btn-primary select-dish" data-dish="Parrillada Criolla Mixta ($15.00)">
+              Seleccionar Parrillada
+            </button>
+          </div>
+        </article>
+
+        <article class="card product-card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" 
+               alt="Ensalada fresca saludable en tazón con aguacate, vegetales variados, semillas y aderezo cítrico">
+          <div class="card-body">
+            <h2>Bowl Saludable de la Costa</h2>
+            <p class="price">$9.75</p>
+            <p>Mezcla fresca de vegetales de temporada, aguacate y proteína ligera.</p>
+            <button type="button" class="btn btn-primary select-dish" data-dish="Bowl Saludable de la Costa ($9.75)">
+              Seleccionar Bowl
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISTA 3: FORMULARIO DE PEDIDO CON VALIDACIÓN WCAG -->
+    <section id="vista-pedido" class="view" hidden aria-labelledby="h1-pedido">
+      <h1 id="h1-pedido">Formulario de Pedido a Domicilio</h1>
+      <p>Los campos marcados con asterisco (<span aria-hidden="true">*</span>) son obligatorios.</p>
+
+      <form id="order-form" novalidate class="accessible-form">
+        <!-- Resumen de errores accesible (WCAG 3.3.1) -->
+        <div id="error-summary" class="error-summary" role="alert" hidden tabindex="-1">
+          <h2>Por favor corrige los siguientes errores antes de continuar:</h2>
+          <ul id="error-list"></ul>
+        </div>
+
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name" aria-describedby="nombre-help nombre-error">
+          <small id="nombre-help" class="help-text">Ejemplo: María Carmen Zambrano</small>
+          <span id="nombre-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico *</label>
+          <input type="email" id="correo" name="correo" required autocomplete="email" aria-describedby="correo-help correo-error">
+          <small id="correo-help" class="help-text">Enviaremos el comprobante digital a esta dirección.</small>
+          <span id="correo-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="plato">Plato seleccionado *</label>
+          <select id="plato" name="plato" required aria-describedby="plato-error">
+            <option value="">-- Seleccione una opción --</option>
+            <option value="Pizza Artesanal Napolitana ($12.50)">Pizza Artesanal Napolitana ($12.50)</option>
+            <option value="Parrillada Criolla Mixta ($15.00)">Parrillada Criolla Mixta ($15.00)</option>
+            <option value="Bowl Saludable de la Costa ($9.75)">Bowl Saludable de la Costa ($9.75)</option>
+          </select>
+          <span id="plato-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección de entrega *</label>
+          <input type="text" id="direccion" name="direccion" required autocomplete="street-address" aria-describedby="direccion-error">
+          <span id="direccion-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">Confirmar Pedido</button>
+
+        <div id="success-message" class="success-box" role="status" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="site-footer">
+    <div class="container">
+      <p>Prototipo Académico - Cumplimiento Pautas de Accesibilidad Web <strong>WCAG 2.2</strong> | 2026</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
